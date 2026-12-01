@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>kol hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070B14;
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-surface-hover: rgba(23, 35, 62, 0.9);
+      --bg-elevated: #11192D;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --pin-color: #FBBF24;
+      --pin-bg: rgba(251, 191, 36, 0.14);
+      --pin-border: rgba(251, 191, 36, 0.42);
+      --success: #34D399;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Background Grid + Ambient Glow */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.13), transparent 42%),
+        radial-gradient(circle at 84% 16%, rgba(251, 191, 36, 0.08), transparent 38%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 4px 6px 4px 2px;
+      border-radius: var(--radius-md);
+      text-align: left;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .brand-trigger:hover {
+      opacity: 0.94;
+    }
+
+    .brand-trigger:active {
+      transform: scale(0.97);
+    }
+
+    .logo-k {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+      box-shadow: 0 8px 24px -4px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+      border-color: rgba(125, 211, 252, 0.45);
+      color: #04101D;
+      box-shadow: 0 6px 18px -4px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #56C8FA 0%, #0EA5E9 100%);
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    /* Controls Bar: Search + Tabs */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 42px 0 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .clear-search-btn.visible {
+      display: grid;
+    }
+
+    .tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
+    /* Recent Strip */
+    .recent-strip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .recent-strip.visible {
+      display: flex;
+    }
+
+    .recent-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .recent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .recent-chip:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Pinned Hero Card */
+    .pinned-section {
+      margin-bottom: 22px;
+    }
+
+    .pinned-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: linear-gradient(145deg, rgba(28, 34, 54, 0.92) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid var(--pin-border);
+      box-shadow: 0 14px 34px -12px rgba(251, 191, 36, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pinned-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pinned-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pin-bg);
+      border: 1px solid var(--pin-border);
+      color: var(--pin-color);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+      display: inline-block;
+    }
+
+    .pinned-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .pinned-desc {
+      font-size: 14.5px;
+      color: #E2E8F0;
+      margin-top: 3px;
+    }
+
+    .pinned-url {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin-top: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-copy-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .icon-copy-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    /* Grid of Links */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .link-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-url {
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin-top: 3px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 42px 20px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Preview Overlay (Iframe) */
+    .preview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #050811;
+      display: none;
+      flex-direction: column;
+    }
+
+    .preview-overlay.open {
+      display: flex;
+    }
+
+    .preview-overlay.pseudo-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+    }
+
+    .preview-bar {
+      height: 52px;
+      padding: 0 12px;
+      background: #0D1424;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .preview-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .preview-name {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .preview-frame-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background: #090D18;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    .loading-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .loading-banner.active {
+      display: inline-flex;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(148, 163, 184, 0.3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 7, 18, 0.76);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 300;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #1E293B;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: 16px 14px 36px;
+      }
+      .logo-k {
+        width: 42px;
+        height: 42px;
+        font-size: 21px;
+      }
+      .brand-title {
+        font-size: 21px;
+      }
+      .pinned-card {
+        padding: 16px;
+      }
+      .pinned-title {
+        font-size: 19px;
+      }
+      .card-actions .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <button type="button" class="brand-trigger" id="brandFullScreenBtn" title="กดเพื่อสลับขยายเต็มจอ">
+        <span class="logo-k">K</span>
+        <span class="brand-title">kol hub</span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm" id="randomGameBtn">สุ่มเกม</button>
+        <button type="button" class="btn btn-primary btn-sm" id="openAddModalBtn">+ เพิ่มลิงก์ใหม่</button>
+      </div>
+    </header>
+
+    <section class="controls-panel">
+      <div class="search-box">
+        <span class="search-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </span>
+        <input type="text" class="search-input" id="searchInput" placeholder="ค้นหาเว็บหรือเกม... (กด / เพื่อค้นหา)" autocomplete="off" />
+        <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="ล้างคำค้นหา">&times;</button>
+      </div>
+
+      <div class="tabs-row" id="tabsRow"></div>
+    </section>
+
+    <section class="recent-strip" id="recentStrip">
+      <span class="recent-label">เปิดล่าสุด:</span>
+      <div id="recentChips" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+    </section>
+
+    <section class="pinned-section" id="pinnedSection"></section>
+
+    <main class="links-grid" id="linksGrid"></main>
+
+    <footer class="footer">
+      <div>พัฒนาโดยภีม</div>
+    </footer>
+  </div>
+
+  <!-- Preview Overlay -->
+  <div class="preview-overlay" id="previewOverlay">
+    <div class="preview-bar">
+      <div class="preview-title-group">
+        <button type="button" class="btn btn-sm" id="closePreviewBtn">กลับหน้าหลัก</button>
+        <span class="preview-name" id="previewTitle">กำลังเปิดเว็บ</span>
+      </div>
+      <div class="preview-controls">
+        <button type="button" class="btn btn-sm" id="reloadPreviewBtn">โหลดซ้ำ</button>
+        <button type="button" class="btn btn-sm" id="togglePreviewFullBtn">เต็มจอ</button>
+        <a class="btn btn-primary btn-sm" id="previewNewTabLink" href="#" target="_blank" rel="noopener noreferrer">เปิดแท็บใหม่</a>
+      </div>
+    </div>
+    <div class="preview-frame-wrap">
+      <div class="loading-banner" id="loadingBanner">
+        <span class="spinner"></span>
+        <span>กำลังโหลดหน้าเว็บ...</span>
+      </div>
+      <iframe class="preview-iframe" id="previewIframe" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+    </div>
+  </div>
+
+  <!-- Add Link Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="addModalTitle">เพิ่มลิงก์ใหม่</h2>
+        <button type="button" class="btn btn-sm" id="closeAddModalBtn">&times;</button>
+      </div>
+      <form id="addLinkForm">
+        <div class="form-group">
+          <label class="form-label" for="linkNameInput">ชื่อเว็บ / เกม</label>
+          <input type="text" class="form-input" id="linkNameInput" placeholder="เช่น KOL9999" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="linkUrlInput">ลิงก์ URL</label>
+          <input type="url" class="form-input" id="linkUrlInput" placeholder="https://example.vercel.app" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="linkDescInput">คำอธิบาย (ไม่บังคับ)</label>
+          <input type="text" class="form-input" id="linkDescInput" placeholder="รายละเอียดสั้น ๆ" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="linkCategorySelect">หมวดหมู่</label>
+          <select class="form-select" id="linkCategorySelect">
+            <option value="หมวดหมู่เกม">หมวดหมู่เกม</option>
+            <option value="หมวดหมู่อะไร">หมวดหมู่อะไร</option>
+            <option value="__new__">+ สร้างหมวดหมู่ใหม่</option>
+          </select>
+        </div>
+        <div class="form-group" id="newCategoryGroup" style="display:none;">
+          <label class="form-label" for="newCategoryInput">ชื่อหมวดหมู่ใหม่</label>
+          <input type="text" class="form-input" id="newCategoryInput" placeholder="พิมพ์ชื่อหมวดหมู่" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm" id="cancelAddModalBtn">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary btn-sm">บันทึกลิงก์</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kol_hub_custom_links_v1';
+      const RECENT_KEY = 'kol_hub_recent_ids_v1';
+
+      const PINNED_ITEM = {
+        id: 'kol14267',
+        name: 'KOL14267',
+        url: 'https://kol14267.vercel.app/',
+        description: 'เกมพิกเซลแรกที่ประสบความสำเร็จ',
+        category: 'หมวดหมู่เกม',
+        pinned: true
+      };
+
+      const BASE_LINKS = [
+        PINNED_ITEM,
+        {
+          id: 'kol1452',
+          name: 'KOL1452',
+          url: 'https://kol1452.vercel.app/',
+          description: '',
+          category: 'หมวดหมู่อะไร',
+          pinned: false
+        },
+        {
+          id: 'kol4411',
+          name: 'KOL4411',
+          url: 'https://kol4411.vercel.app/',
+          description: '',
+          category: 'หมวดหมู่เกม',
+          pinned: false
+        },
+        {
+          id: 'kol142550',
+          name: 'KOL142550',
+          url: 'https://kol142550.vercel.app/',
+          description: '',
+          category: 'หมวดหมู่เกม',
+          pinned: false
+        },
+        {
+          id: 'kk5161',
+          name: 'KK5161',
+          url: 'https://kk5161.vercel.app/',
+          description: '',
+          category: 'หมวดหมู่เกม',
+          pinned: false
+        }
+      ];
+
+      let customLinks = [];
+      let recentIds = [];
+      let activeCategory = 'ทั้งหมด';
+      let searchQuery = '';
+      let currentPreviewUrl = '';
+
+      const els = {
+        brandFullScreenBtn: document.getElementById('brandFullScreenBtn'),
+        randomGameBtn: document.getElementById('randomGameBtn'),
+        openAddModalBtn: document.getElementById('openAddModalBtn'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        tabsRow: document.getElementById('tabsRow'),
+        recentStrip: document.getElementById('recentStrip'),
+        recentChips: document.getElementById('recentChips'),
+        pinnedSection: document.getElementById('pinnedSection'),
+        linksGrid: document.getElementById('linksGrid'),
+        previewOverlay: document.getElementById('previewOverlay'),
+        previewTitle: document.getElementById('previewTitle'),
+        closePreviewBtn: document.getElementById('closePreviewBtn'),
+        reloadPreviewBtn: document.getElementById('reloadPreviewBtn'),
+        togglePreviewFullBtn: document.getElementById('togglePreviewFullBtn'),
+        previewNewTabLink: document.getElementById('previewNewTabLink'),
+        previewIframe: document.getElementById('previewIframe'),
+        loadingBanner: document.getElementById('loadingBanner'),
+        addModal: document.getElementById('addModal'),
+        closeAddModalBtn: document.getElementById('closeAddModalBtn'),
+        cancelAddModalBtn: document.getElementById('cancelAddModalBtn'),
+        addLinkForm: document.getElementById('addLinkForm'),
+        linkNameInput: document.getElementById('linkNameInput'),
+        linkUrlInput: document.getElementById('linkUrlInput'),
+        linkDescInput: document.getElementById('linkDescInput'),
+        linkCategorySelect: document.getElementById('linkCategorySelect'),
+        newCategoryGroup: document.getElementById('newCategoryGroup'),
+        newCategoryInput: document.getElementById('newCategoryInput'),
+        toast: document.getElementById('toast')
+      };
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          els.toast.classList.remove('show');
+        }, 2000);
+      }
+
+      function loadState() {
+        try {
+          const savedCustom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          if (Array.isArray(savedCustom)) {
+            customLinks = savedCustom.filter(item => item && item.name && item.url && item.id !== PINNED_ITEM.id);
+          }
+        } catch (_) {
+          customLinks = [];
+        }
+
+        try {
+          const savedRecent = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+          if (Array.isArray(savedRecent)) {
+            recentIds = savedRecent;
+          }
+        } catch (_) {
+          recentIds = [];
+        }
+      }
+
+      function saveCustomLinks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(customLinks));
+        } catch (_) {}
+      }
+
+      function saveRecentIds() {
+        try {
+          localStorage.setItem(RECENT_KEY, JSON.stringify(recentIds));
+        } catch (_) {}
+      }
+
+      function getAllLinks() {
+        const merged = [PINNED_ITEM, ...BASE_LINKS.slice(1), ...customLinks];
+        return merged.map(item => {
+          if (item.id === PINNED_ITEM.id) {
+            return {
+              ...item,
+              name: 'KOL14267',
+              url: 'https://kol14267.vercel.app/',
+              description: 'เกมพิกเซลแรกที่ประสบความสำเร็จ',
+              pinned: true
+            };
+          }
+          return { ...item, pinned: false };
+        });
+      }
+
+      function getCategories() {
+        const set = new Set(['ทั้งหมด', 'หมวดหมู่อะไร', 'หมวดหมู่เกม']);
+        getAllLinks().forEach(link => {
+          if (link.category) set.add(link.category);
+        });
+        return Array.from(set);
+      }
+
+      function renderTabs() {
+        const categories = getCategories();
+        if (!categories.includes(activeCategory)) {
+          activeCategory = 'ทั้งหมด';
+        }
+        els.tabsRow.innerHTML = '';
+        categories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-btn' + (cat === activeCategory ? ' active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderAll();
+          });
+          els.tabsRow.appendChild(btn);
+        });
+      }
+
+      function recordRecent(id) {
+        recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 4);
+        saveRecentIds();
+        renderRecent();
+      }
+
+      function renderRecent() {
+        const all = getAllLinks();
+        const items = recentIds
+          .map(id => all.find(x => x.id === id))
+          .filter(Boolean);
+
+        if (!items.length) {
+          els.recentStrip.classList.remove('visible');
+          els.recentChips.innerHTML = '';
+          return;
+        }
+
+        els.recentStrip.classList.add('visible');
+        els.recentChips.innerHTML = '';
+        items.forEach(item => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'recent-chip';
+          chip.textContent = item.name;
+          chip.addEventListener('click', () => openPreview(item));
+          els.recentChips.appendChild(chip);
+        });
+      }
+
+      function matchesFilter(item) {
+        const matchCat = activeCategory === 'ทั้งหมด' || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return matchCat;
+        const hay = `${item.name} ${item.description || ''} ${item.category || ''} ${item.url}`.toLowerCase();
+        return matchCat && hay.includes(q);
+      }
+
+      function createCopyButton(url) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'icon-copy-btn';
+        btn.title = 'คัดลอกลิงก์';
+        btn.setAttribute('aria-label', 'คัดลอกลิงก์');
+        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => showToast('คัดลอกลิงก์แล้ว')).catch(() => fallbackCopy(url));
+          } else {
+            fallbackCopy(url);
+          }
+        });
+        return btn;
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('คัดลอกลิงก์แล้ว');
+        } catch (_) {
+          showToast('คัดลอกไม่สำเร็จ');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function renderPinned() {
+        const showPinned = matchesFilter(PINNED_ITEM);
+        if (!showPinned) {
+          els.pinnedSection.innerHTML = '';
+          return;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'pinned-card';
+
+        const top = document.createElement('div');
+        top.className = 'pinned-top';
+
+        const info = document.createElement('div');
+        info.innerHTML = `
+          <div class="pinned-badge"><span class="status-dot"></span> ปักหมุด</div>
+          <div class="pinned-title">${escapeHtml(PINNED_ITEM.name)}</div>
+          <div class="pinned-desc">${escapeHtml(PINNED_ITEM.description)}</div>
+          <div class="pinned-url">${escapeHtml(PINNED_ITEM.url)}</div>
+        `;
+
+        top.appendChild(info);
+        top.appendChild(createCopyButton(PINNED_ITEM.url));
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        const previewBtn = document.createElement('button');
+        previewBtn.type = 'button';
+        previewBtn.className = 'btn btn-primary';
+        previewBtn.textContent = 'เปิดดูในเว็บนี้';
+        previewBtn.addEventListener('click', () => openPreview(PINNED_ITEM));
+
+        const newTabLink = document.createElement('a');
+        newTabLink.className = 'btn';
+        newTabLink.href = PINNED_ITEM.url;
+        newTabLink.target = '_blank';
+        newTabLink.rel = 'noopener noreferrer';
+        newTabLink.textContent = 'เปิดแท็บใหม่';
+        newTabLink.addEventListener('click', () => recordRecent(PINNED_ITEM.id));
+
+        actions.appendChild(previewBtn);
+        actions.appendChild(newTabLink);
+
+        card.appendChild(top);
+        card.appendChild(actions);
+
+        els.pinnedSection.innerHTML = '';
+        els.pinnedSection.appendChild(card);
+      }
+
+      function renderGrid() {
+        const others = getAllLinks()
+          .filter(item => !item.pinned)
+          .filter(matchesFilter);
+
+        els.linksGrid.innerHTML = '';
+
+        if (!others.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'ไม่พบรายการที่ตรงกับตัวกรองหรือคำค้นหา';
+          els.linksGrid.appendChild(empty);
+          return;
+        }
+
+        others.forEach(item => {
+          const card = document.createElement('article');
+          card.className = 'link-card';
+
+          const head = document.createElement('div');
+          head.className = 'card-head';
+
+          const meta = document.createElement('div');
+          meta.innerHTML = `
+            <span class="cat-tag">${escapeHtml(item.category || 'ทั่วไป')}</span>
+            <h3 class="card-title">${escapeHtml(item.name)}</h3>
+            ${item.description ? `<div class="pinned-desc" style="font-size:13.5px;">${escapeHtml(item.description)}</div>` : ''}
+            <div class="card-url">${escapeHtml(item.url)}</div>
+          `;
+
+          head.appendChild(meta);
+          head.appendChild(createCopyButton(item.url));
+
+          const actions = document.createElement('div');
+          actions.className = 'card-actions';
+
+          const previewBtn = document.createElement('button');
+          previewBtn.type = 'button';
+          previewBtn.className = 'btn btn-primary btn-sm';
+          previewBtn.textContent = 'เปิดดูในเว็บนี้';
+          previewBtn.addEventListener('click', () => openPreview(item));
+
+          const newTabLink = document.createElement('a');
+          newTabLink.className = 'btn btn-sm';
+          newTabLink.href = item.url;
+          newTabLink.target = '_blank';
+          newTabLink.rel = 'noopener noreferrer';
+          newTabLink.textContent = 'เปิดแท็บใหม่';
+          newTabLink.addEventListener('click', () => recordRecent(item.id));
+
+          actions.appendChild(previewBtn);
+          actions.appendChild(newTabLink);
+
+          card.appendChild(head);
+          card.appendChild(actions);
+          els.linksGrid.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        renderTabs();
+        renderRecent();
+        renderPinned();
+        renderGrid();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* Preview Overlay Controls */
+      function openPreview(item) {
+        currentPreviewUrl = item.url;
+        recordRecent(item.id);
+        els.previewTitle.textContent = item.name;
+        els.previewNewTabLink.href = item.url;
+        els.previewOverlay.classList.add('open');
+        els.loadingBanner.classList.add('active');
+        els.previewIframe.src = item.url;
+      }
+
+      els.previewIframe.addEventListener('load', () => {
+        els.loadingBanner.classList.remove('active');
+      });
+
+      function closePreview() {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+        els.previewOverlay.classList.remove('pseudo-fullscreen');
+        els.previewOverlay.classList.remove('open');
+        els.loadingBanner.classList.remove('active');
+        els.previewIframe.src = 'about:blank';
+        currentPreviewUrl = '';
+      }
+
+      els.closePreviewBtn.addEventListener('click', closePreview);
+
+      els.reloadPreviewBtn.addEventListener('click', () => {
+        if (!currentPreviewUrl) return;
+        els.loadingBanner.classList.add('active');
+        els.previewIframe.src = 'about:blank';
+        setTimeout(() => {
+          els.previewIframe.src = currentPreviewUrl;
+        }, 40);
+      });
+
+      els.togglePreviewFullBtn.addEventListener('click', () => {
+        if (els.previewOverlay.requestFullscreen && !document.fullscreenElement) {
+          els.previewOverlay.requestFullscreen().catch(() => {
+            els.previewOverlay.classList.toggle('pseudo-fullscreen');
+          });
+        } else if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          els.previewOverlay.classList.toggle('pseudo-fullscreen');
+        }
+      });
+
+      /* Brand Fullscreen Toggle */
+      els.brandFullScreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().then(() => {
+              showToast('ขยายเต็มจอแล้ว');
+            }).catch(() => {
+              showToast('เบราว์เซอร์ไม่รองรับโหมดเต็มจออัตโนมัติ');
+            });
+          }
+        } else {
+          document.exitFullscreen().then(() => {
+            showToast('ออกจากโหมดเต็มจอแล้ว');
+          }).catch(() => {});
+        }
+      });
+
+      /* Random Game */
+      els.randomGameBtn.addEventListener('click', () => {
+        const games = getAllLinks().filter(x => x.category === 'หมวดหมู่เกม');
+        const pool = games.length ? games : getAllLinks();
+        if (!pool.length) return;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        showToast('สุ่มได้: ' + pick.name);
+        openPreview(pick);
+      });
+
+      /* Search */
+      els.searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        els.clearSearchBtn.classList.toggle('visible', searchQuery.length > 0);
+        renderPinned();
+        renderGrid();
+      });
+
+      els.clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.remove('visible');
+        renderPinned();
+        renderGrid();
+        els.searchInput.focus();
+      });
+
+      /* Add Link Modal */
+      function syncCategoryDropdown() {
+        const cats = getCategories().filter(c => c !== 'ทั้งหมด');
+        const currentVal = els.linkCategorySelect.value;
+        els.linkCategorySelect.innerHTML = '';
+        cats.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          els.linkCategorySelect.appendChild(opt);
+        });
+        const newOpt = document.createElement('option');
+        newOpt.value = '__new__';
+        newOpt.textContent = '+ สร้างหมวดหมู่ใหม่';
+        els.linkCategorySelect.appendChild(newOpt);
+        if (cats.includes(currentVal)) {
+          els.linkCategorySelect.value = currentVal;
+        }
+        els.newCategoryGroup.style.display = els.linkCategorySelect.value === '__new__' ? 'block' : 'none';
+      }
+
+      function openAddModal() {
+        syncCategoryDropdown();
+        els.addModal.classList.add('open');
+        els.linkNameInput.focus();
+      }
+
+      function closeAddModal() {
+        els.addModal.classList.remove('open');
+        els.addLinkForm.reset();
+        els.newCategoryGroup.style.display = 'none';
+      }
+
+      els.openAddModalBtn.addEventListener('click', openAddModal);
+      els.closeAddModalBtn.addEventListener('click', closeAddModal);
+      els.cancelAddModalBtn.addEventListener('click', closeAddModal);
+
+      els.addModal.addEventListener('click', (e) => {
+        if (e.target === els.addModal) closeAddModal();
+      });
+
+      els.linkCategorySelect.addEventListener('change', () => {
+        els.newCategoryGroup.style.display = els.linkCategorySelect.value === '__new__' ? 'block' : 'none';
+        if (els.linkCategorySelect.value === '__new__') {
+          els.newCategoryInput.focus();
+        }
+      });
+
+      els.addLinkForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = els.linkNameInput.value.trim();
+        let url = els.linkUrlInput.value.trim();
+        const description = els.linkDescInput.value.trim();
+        let category = els.linkCategorySelect.value;
+
+        if (!name || !url) return;
+        if (!/^https?:\/\//i.test(url)) {
+          url = 'https://' + url;
+        }
+
+        if (category === '__new__') {
+          category = els.newCategoryInput.value.trim() || 'หมวดหมู่อะไร';
+        }
+
+        const newItem = {
+          id: 'custom_' + Date.now(),
+          name,
+          url,
+          description,
+          category,
+          pinned: false
+        };
+
+        customLinks.push(newItem);
+        saveCustomLinks();
+        closeAddModal();
+        renderAll();
+        showToast('เพิ่ม ' + name + ' แล้ว');
+      });
+
+      /* Keyboard Shortcuts */
+      document.addEventListener('keydown', (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+
+        if (e.key === '/' && !isTyping && !els.addModal.classList.contains('open') && !els.previewOverlay.classList.contains('open')) {
+          e.preventDefault();
+          els.searchInput.focus();
+        } else if (e.key === 'Escape') {
+          if (els.addModal.classList.contains('open')) {
+            closeAddModal();
+          } else if (els.previewOverlay.classList.contains('open')) {
+            closePreview();
+          }
+        }
+      });
+
+      loadState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
